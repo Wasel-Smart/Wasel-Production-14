@@ -54,7 +54,6 @@
             "react-resizable-panels": "^2.1.7",
             "recharts": "^2.15.2",
             "sonner": "^2.0.3",
-            "supabase": "^2.67.1",
             "tailwind-merge": "*",
             "vaul": "^1.1.2"
       },
@@ -62,6 +61,7 @@
             "@types/leaflet": "^1.9.21",
             "@types/node": "^20.10.0",
             "@vitejs/plugin-react-swc": "^3.11.0",
+            "supabase": "^2.67.1",
             "vite": "^6.4.1"
       },
       "scripts": {
