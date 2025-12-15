@@ -22,5 +22,15 @@ export const createBooking = ({ tripId, seats }: { tripId: string; seats: number
   return apiClient.post(`/trips/${tripId}/bookings`, { seats_requested: seats });
 };
 
+// --- Namespace Exports (to match UI components) ---
+export const tripsAPI = {
+  calculatePrice: (type: string, weight: number, distance: number, declaredValue: number) => {
+    return apiClient.post('/trips/calculate-price', { type, weight, distance, declaredValue })
+      .then(res => res.data);
+  },
+  search: searchTrips,
+  create: (data: any) => apiClient.post('/trips', data),
+};
+
 // This is now a fully integrated, clean, and maintainable API service layer.
 // All functions automatically handle authentication and errors.

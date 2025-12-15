@@ -31,4 +31,39 @@ tripRoutes.post("/trips/:tripId/complete", authenticate, async (c) => {
     return c.json({ success: true, message: "اكتملت الرحلة بنجاح!" });
 });
 
+// --- Pricing Engine ---
+tripRoutes.post("/trips/calculate-price", authenticate, async (c) => {
+    try {
+        const { type, weight, distance, declaredValue } = await c.req.json();
+
+        let price = 0;
+        const basePrice = 15; // Starting price
+
+        // Weight calculation (approx 2 AED per kg)
+        price += (weight || 1) * 2;
+
+        // Distance calculation (approx 0.5 AED per km)
+        price += (distance || 10) * 0.5;
+
+        // Base fee
+        price += basePrice;
+
+        // Insurance (2% of declared value)
+        if (declaredValue) {
+            price += Math.ceil(parseFloat(declaredValue) * 0.02);
+        }
+
+        // Round to nearest 5
+        price = Math.ceil(price / 5) * 5;
+
+        return c.json({
+            success: true,
+            price,
+            breakdown: { base: basePrice, distance: (distance || 0) * 0.5, weight: (weight || 0) * 2 }
+        });
+    } catch (err) {
+        return c.json({ success: false, message: "Failed to calculate price" }, 400);
+    }
+});
+
 export { tripRoutes };
