@@ -179,6 +179,9 @@ export function LiveTripMap({
         <MapComponent 
           locations={mapLocations}
           showRoute={true}
+          futuristic={true}
+          liveTracking={isSharing}
+          theme="neon"
           height="500px"
         />
 

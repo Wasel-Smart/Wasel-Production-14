@@ -1,18 +1,15 @@
 import { motion } from 'framer-motion';
-import { MapPin, MessageCircle, Phone, Star } from 'lucide-react';
-
-// This is a placeholder for the real map component
-const LiveMap = () => <div className="bg-gray-200 h-full w-full rounded-lg">Map Placeholder</div>;
+import { MessageCircle, Phone, Star } from 'lucide-react';
+import LiveTripMap from '../components/map/LiveTripMap'; // Correctly import our new live map component
 
 export default function LiveTripView({ tripId }: { tripId: string | null }) {
-  // In a real app, you would use the tripId to fetch live data
 
   return (
     <div className="w-full h-screen bg-gray-900 text-white flex flex-col">
-      {/* Top Bar: Trip Status */}
+      {/* Top Bar: Trip Status - This is a layer on top of the map */}
       <motion.div 
         initial={{ y: -100 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="p-4 bg-black/30 backdrop-blur-sm flex justify-between items-center"
+        className="absolute top-0 left-0 right-0 p-4 bg-gradient-to-b from-black/70 to-transparent flex justify-between items-center z-10"
       >
         <div>
           <p className="text-sm text-gray-400">متجه إلى أبوظبي</p>
@@ -24,28 +21,28 @@ export default function LiveTripView({ tripId }: { tripId: string | null }) {
         </div>
       </motion.div>
 
-      {/* Main Content: The Map */}
-      <div className="flex-1 p-4">
-        <LiveMap />
+      {/* Main Content: The Live Map takes the entire screen space */}
+      <div className="flex-1 w-full h-full">
+        <LiveTripMap />
       </div>
 
-      {/* Bottom Control Deck */}
+      {/* Bottom Control Deck - This is a layer on top of the map */}
       <motion.div 
         initial={{ y: 200 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="p-4 bg-black/30 backdrop-blur-sm rounded-t-2xl"
+        className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent z-10"
       >
-        <div className="flex justify-around items-center">
-            <button className="flex flex-col items-center gap-1 text-gray-300 hover:text-white">
+        <div className="flex justify-around items-center max-w-md mx-auto bg-black/50 backdrop-blur-md p-3 rounded-full">
+            <button className="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors">
                 <MessageCircle className="w-7 h-7" />
-                <span>مراسلة</span>
+                <span className="text-xs">مراسلة</span>
             </button>
-            <button className="flex flex-col items-center gap-1 text-gray-300 hover:text-white">
+            <button className="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors">
                 <Phone className="w-7 h-7" />
-                <span>اتصال</span>
+                <span className="text-xs">اتصال</span>
             </button>
-            <button className="flex flex-col items-center gap-1 text-gray-300 hover:text-white">
+            <button className="flex flex-col items-center gap-1 text-gray-300 hover:text-white transition-colors">
                 <Star className="w-7 h-7" />
-                <span>تقييم الرحلة</span>
+                <span className="text-xs">تقييم</span>
             </button>
         </div>
       </motion.div>
