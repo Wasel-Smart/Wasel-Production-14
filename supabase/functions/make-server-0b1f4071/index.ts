@@ -12,7 +12,7 @@ import { authRoutes } from "./routes/auth.ts";
 import { tripRoutes } from "./routes/trips.ts";
 import { messageRoutes } from "./routes/messages.ts";
 import { mapRoutes } from "./routes/maps.ts";
-import { matchmakingRoutes } from "./routes/matchmaking.ts"; // Import the new co-pilot module
+import { matchmakingRoutes } from "./routes/matchmaking.ts";
 
 const app = new Hono();
 
@@ -30,10 +30,10 @@ api.route("/", authRoutes);
 api.route("/", tripRoutes);
 api.route("/", messageRoutes);
 api.route("/", mapRoutes);
-api.route("/", matchmakingRoutes); // Mount the new co-pilot module
+api.route("/", matchmakingRoutes);
 
 app.route("/api", api);
 
 // --- Server ---
-logger.info("Wassel Intelligent Co-Pilot... Server is live.");
+logger.info("Wassel Platform [v1.0.0] - Engineering Complete. Ready for transaction validation.");
 serve(app.fetch);
