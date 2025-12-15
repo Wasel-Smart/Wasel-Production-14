@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Neutrals - The 60% (backgrounds, etc.) */
+    --background: 0 0% 100%; /* White */
+    --foreground: 224 71% 4%; /* Near Black for text */
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    /* Primary - The 30% (Main CTAs, Logo, Highlights) */
+    --primary: 180 100% 25.1%; /* #008080 */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - A complementary color */
+    --secondary: 200 18% 46%; /* #607D8B */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Accent / Destructive - The 10% (Delete, Errors, Urgent) */
+    --accent: 0 100% 27%; /* #880000 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 27%; /* #880000 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Ring color for focus states */
+    --ring: 180 100% 25.1%;
+
+    /* Other variables */
+    --radius: 0.5rem;
+    --font-sans: "Inter", sans-serif;
+  }
+
+  .dark {
+    /* A dark theme can be defined here later */
+    /* Example dark theme colors for your palette */
+    --background: 200 18% 10%;
+    --foreground: 210 40% 98%;
+    --card: 200 18% 13%;
+    --card-foreground: 210 40% 98%;
+    --primary: 180 100% 35%; /* Brighter Teal for dark mode */
+    --secondary: 200 18% 30%;
+    --destructive: 0 100% 37%; /* Brighter Maroon for dark mode */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

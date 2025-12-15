@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "test": "deno test --allow-all"
+  },
+  "test": {
+    "files": {
+      "include": ["./**/*.test.ts"]
+    }
+  }
+}
