@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+playwright-report
+test-results
+coverage
+.git
+.github
+.env
+.env.local
+.env.production
+npm-debug.log
